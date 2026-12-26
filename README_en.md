@@ -56,9 +56,9 @@ Please also check out other works from our group. Elevator-LIO provides localiza
 
 ## Scenarios
 
-| [▶ Mall2 · 0:48](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [▶ M3DGR Elevator01 · 1:20](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+| [▶ Mall2 · 0:48](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=mall2#replays) | [▶ M3DGR Elevator01 · 1:20](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=m3dgr#replays) |
 |:---:|:---:|
-| [![Mall2](docs/images/mall2-height.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [![M3DGR Elevator01](docs/images/m3dgr-elevator01-v7.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+| [![Mall2](docs/images/mall2-height.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=mall2#replays) | [![M3DGR Elevator01](docs/images/m3dgr-elevator01-v7.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=m3dgr#replays) |
 | Synchronized camera, point cloud and trajectory | Floor separation, height drift and endpoint error with Elevator-LIO and CT-LIO |
 
 ![Elevator-LIO multi-floor and elevator scenarios](docs/images/Scenarios.png)

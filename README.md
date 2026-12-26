@@ -56,9 +56,9 @@ Elevator-LIO 的主要测试平台为 Livox MID-360，同时支持其他雷达�
 
 ## 场景展示
 
-| [▶ Mall2 · 0:48](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [▶ M3DGR Elevator01 · 1:20](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+| [▶ Mall2 · 0:48](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=mall2#replays) | [▶ M3DGR Elevator01 · 1:20](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=m3dgr#replays) |
 |:---:|:---:|
-| [![Mall2](docs/images/mall2-height.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [![M3DGR Elevator01](docs/images/m3dgr-elevator01-v7.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+| [![Mall2](docs/images/mall2-height.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=mall2#replays) | [![M3DGR Elevator01](docs/images/m3dgr-elevator01-v7.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/?video=m3dgr#replays) |
 | 商场电梯实景、点云与轨迹同步回放 | Elevator-LIO 与 CT-LIO 的楼层分离、绕行高度漂移及终点误差 |
 
 ![Elevator-LIO 多楼层与电梯场景](docs/images/Scenarios.png)
