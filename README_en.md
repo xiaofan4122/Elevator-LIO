@@ -4,15 +4,17 @@
 
 Authors: Yifan Zhang, Yudong Huang, Yuchong Zhang, Changze Li, Haoran Liu, Ming Yang, Tong Qin*
 
-Elevator-LIO is a LiDAR-inertial odometry system for multi-floor navigation under elevator-induced non-inertial motion. The main test platform is Livox MID-360, and the code also supports LiDARs such as Ouster, Velodyne, and XT32, but LiDARs other than MID-360 have not yet been tested at large scale.
+Elevator-LIO is a LiDAR-inertial odometry system for localization across floors. It accounts for the non-inertial motion of elevators and also provides robust odometry in everyday environments. Our research group uses it extensively, including in joint projects with Huawei, Zhuoyu Technology (ZYT), and SEER Robotics.
+
+We primarily test Elevator-LIO with the Livox MID-360. We also support Ouster, Velodyne, and XT32 LiDARs, though we have yet to test them at scale.
+
+To use Elevator-LIO for general-purpose odometry, disable elevator mode in the YAML configuration. Trigger-based updates and adaptive downsampling remain available.
 
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://xiaofan4122.github.io/Elevator_LIO_Page/)
 [![arXiv](https://img.shields.io/badge/arXiv-2605.24495-b31b1b)](https://arxiv.org/abs/2605.24495)
 [![Dataset](https://img.shields.io/badge/HuggingFace-Dataset-ffcc00)](https://huggingface.co/datasets/xiaofan0100/Elevator-LIO-Dataset)
 
 Dataset download and usage notes are available in [DATASET.md](DATASET.md).
-
-When elevator mode is disabled in YAML, Elevator-LIO can be used as a regular LIO system while retaining trigger-based updates and adaptive downsampling.
 
 <p align="center">
   <img src="docs/images/background.jpg" alt="Elevator-LIO overview" width="100%">
@@ -255,7 +257,7 @@ ros2 run lio sim_node
 
 ### Configuration
 
-Select one sensor, runtime, and logging configuration in `root_config.yaml`:
+Choose the sensor, runtime, and logging configurations in [yaml/root_config.yaml](yaml/root_config.yaml). The default setup uses a Livox LiDAR for mapping.
 
 ```yaml
 sensor_config: "sensors/livox.yaml"
@@ -263,63 +265,11 @@ runtime_config: "runtime/mapping.yaml"
 logging_config: "logging/default.yaml"
 ```
 
-Detailed configuration notes are in [yaml/README.md](yaml/README.md).
+- **Reduce processing load.** Increase `point_filter_num` under `downsample` in the runtime configuration. With adaptive downsampling enabled, you can also lower `adaptive.target_points` (the target number of points per second) or increase `adaptive.min_voxel`.
+- **Disable elevator mode.** Set `elevator.enable` to `false` in the runtime configuration. See [Elevator Mode](#elevator-mode) for automatic detection and manual triggers.
+- **Relocalize using an existing map.** Set `runtime_config` to `runtime/relocation.yaml`. In the [relocalization configuration](yaml/runtime/relocation.yaml), set `relocation.pcd_load_name` to the map file name relative to `PCD/`.
 
-Key configuration examples:
-
-- **Downsampling**. On embedded devices or slow platforms, increase `point_filter_num`, reduce `adaptive.target_points`, or increase `adaptive.min_voxel`:
-
-```yaml
-downsample:
-  point_filter_num: 2
-  blind: 0.8
-  use_box_blind: false
-  box_corner:
-    box_corner_x: [-0.7, 0.1]
-    box_corner_y: [-0.3, 0.3]
-    box_corner_z: [-0.4, 0.4]
-  filter_size: 0.1
-  adaptive:
-    enable: true
-    target_points: 20000
-    alpha: 1.2
-    min_voxel: 0.05
-    max_voxel: 0.8
-```
-
-- **Elevator configuration**. When `elevator.enable` is disabled, the system falls back to regular LIO. When enabled, LiDAR door-closing detection can automatically enter elevator mode, and IMU motion-state detection can automatically exit:
-
-```yaml
-elevator:
-  enable: true
-  self_exit_detector: true
-  door_detector:
-    enable: true
-    dist_threshold: 3.0
-    time_threshold: 2.0
-    filter_percent: 0.06
-    cooldown_time: 5.0
-  zupt:
-    enable: true
-    waiting:
-      enable: false
-      period_s: 3.0
-      vz_abs_thresh: 0.1
-      az_abs_thresh: 0.1
-  exit_icp_z:
-    enable: false
-```
-
-> [!WARNING]
-> Elevator exit detection is relatively stable, but automatic entry detection may be falsely triggered in narrow corridors or other enclosed spaces. You can tune the `door_detector` thresholds for your scene, or publish your own trigger signal; see the topic-triggering commands in the "Elevator Mode" section above. `exit_icp_z.enable` is disabled by default in both mapping and relocation modes and can be enabled when needed. See [yaml/README.md](yaml/README.md) for all parameters.
-
-- **Relocation**. When enabling relocation, update the reference map file:
-
-```yaml
-relocation:
-  relocation_enable: false
-  pcd_load_name: "scans.pcd"
-```
+See the [configuration guide](yaml/README.md) (in Chinese) for the full parameter reference.
 
 ## Directory Layout
 

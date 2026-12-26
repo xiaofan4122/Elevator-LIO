@@ -4,17 +4,17 @@
 
 作者：Yifan Zhang, Yudong Huang, Yuchong Zhang, Changze Li, Haoran Liu, Ming Yang, Tong Qin*
 
-Elevator-LIO 是面向电梯非惯性运动和跨楼层定位的 LiDAR-惯性里程计。主要测试平台为 Livox MID-360，同时支持其他雷达如 Ouster、Velodyne、XT32 等，但除MID360外尚未经过大规模测试。
+Elevator-LIO 是面向电梯非惯性运动和跨楼层定位的 LiDAR-惯性里程计，并已在课题组内广泛使用，且不仅限于电梯定位，Elevator-LIO 在常规场景下也有较为鲁棒的效果，在与华为、卓驭、仙工等公司的项目合作中也被广泛应用。
 
+Elevator-LIO 的主要测试平台为 Livox MID-360，同时支持其他雷达如 Ouster、Velodyne、XT32 等，但除MID360外尚未经过大规模测试。
 
+关闭 YAML 中的电梯模式后，Elevator-LIO 可作为普通 LIO 使用，并保留触发式更新和自适应降采样等功能。
 
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://xiaofan4122.github.io/Elevator_LIO_Page/)
 [![arXiv](https://img.shields.io/badge/arXiv-2605.24495-b31b1b)](https://arxiv.org/abs/2605.24495)
 [![Dataset](https://img.shields.io/badge/HuggingFace-Dataset-ffcc00)](https://huggingface.co/datasets/xiaofan0100/Elevator-LIO-Dataset)
 
 数据集下载与使用说明见 [DATASET.md](DATASET.md)。
-
-关闭 YAML 中的电梯模式后，Elevator-LIO 可作为普通 LIO 使用，并保留触发式更新和自适应降采样等功能。
 
 <p align="center">
   <img src="docs/images/background.jpg" alt="Elevator-LIO overview" width="100%">
@@ -257,73 +257,19 @@ ros2 run lio sim_node
 
 ### 参数修改
 
-在 `root_config.yaml` 中分别选择传感器、运行和日志配置：
+在 [yaml/root_config.yaml](yaml/root_config.yaml) 中选择传感器、运行模式和日志配置。默认使用 Livox 雷达建图。
 
 ```yaml
-
 sensor_config: "sensors/livox.yaml"
 runtime_config: "runtime/mapping.yaml"
 logging_config: "logging/default.yaml"
 ```
 
-详细说明见 [yaml/README.md](yaml/README.md)。
+- **降低计算量**：在运行配置的 `downsample` 下增大 `point_filter_num`。启用自适应降采样时，也可调低 `adaptive.target_points`（每秒目标点数）或增大 `adaptive.min_voxel`。
+- **关闭电梯模式**：在运行配置中将 `elevator.enable` 设为 `false`。自动检测和手动触发方式见[电梯模式说明](#电梯模式说明)。
+- **使用已有地图重定位**：将 `runtime_config` 改为 `runtime/relocation.yaml`，然后编辑[重定位配置](yaml/runtime/relocation.yaml)，将 `relocation.pcd_load_name` 设为 `PCD/` 下的地图文件名。
 
-部分关键配置：
-
-- **降采样参数**。如在嵌入式设备上无法实时运行，可以增大 `point_filter_num`、降低
-  `adaptive.target_points`，或增大 `adaptive.min_voxel`：
-
-```yaml
-downsample:
-  point_filter_num: 2 # 订阅点云时的降采样比例 [确保为正整数]
-  blind: 0.8 # 忽略距离小于 blind 的点 [m]
-  use_box_blind: false # true 时改为删除下述长方体内的点
-  box_corner: # LiDAR 坐标系下的三轴范围 [min, max]，单位 m
-    box_corner_x: [-0.7, 0.1]
-    box_corner_y: [-0.3, 0.3]
-    box_corner_z: [-0.4, 0.4]
-  filter_size: 0.1 # 固定模式的体素大小；自适应模式下的初始体素大小
-  adaptive:
-    enable: true # 启用自适应体素降采样
-    target_points: 20000 # 目标每秒点数（程序会按帧时间折算）
-    alpha: 1.2 # 幂律调节指数
-    min_voxel: 0.05 # 最小体素大小
-    max_voxel: 0.8 # 最大体素大小
-```
-
-- **电梯功能配置**。关闭 `elevator.enable` 后，系统会退化为普通 LIO；开启时可使用 LiDAR 门关闭检测自动进入电梯模式，并通过 IMU 运动状态自动退出：
-
-```yaml
-elevator:
-  enable: true # 电梯模式总开关
-  self_exit_detector: true # 根据 IMU 电梯运动阶段与停稳检测自动退出
-  door_detector:
-    enable: true # 是否启用电梯门关闭自动检测
-    dist_threshold: 3.0 # 过滤后最远点小于该距离时认为轿厢封闭 [m]
-    time_threshold: 2.0 # 封闭状态持续多久后触发电梯模式 [s]
-    filter_percent: 0.06 # 计算最远距离时忽略最远端点的比例
-    cooldown_time: 5.0 # 两次自动触发之间的冷却时间 [s]
-  zupt:
-    enable: true # 电梯相关 ZUPT 总开关
-    waiting:
-      enable: false # 进入电梯后的等待阶段是否周期性触发 ZUPT
-      period_s: 3.0
-      vz_abs_thresh: 0.1
-      az_abs_thresh: 0.1
-  exit_icp_z:
-    enable: false # 退出电梯后是否用已有 ikd-tree 地图做仅 z 方向 ICP 修正
-```
-
-> [!WARNING]
-> 电梯退出检测相对稳定，但自动进入检测在狭窄走廊等封闭环境中可能误触发。您可以根据场景调整 `door_detector` 相关阈值，或自行发布触发信号；话题触发方式请参考上方“电梯模式说明”中的通过话题触发小节。建图和重定位配置中均默认关闭 `exit_icp_z.enable`，需要时可手动开启，详细参数见 [yaml/README.md](yaml/README.md)。
-
-- **重定位设置**，启用重定位时记得修改参考地图文件
-
-```yaml
-relocation:
-  relocation_enable: false # 是否开启重定位
-  pcd_load_name: "scans.pcd" # 重定位时加载的 .pcd 文件名称，相对 PCD 文件夹
-```
+完整参数说明见 [yaml/README.md](yaml/README.md)。
 
 ## 目录结构
 
