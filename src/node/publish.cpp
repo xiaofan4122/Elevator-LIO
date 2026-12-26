@@ -47,17 +47,32 @@ void LIONode::publish_imu_odometry(State state, double stamp_sec) {
 
     //Path
     static lio_ros::Path odom_path;
+    static double last_path_stamp = 0;
+    static double last_path_publish_time = 0;
     lio_ros::PoseStamped this_pose_stamped;
 
     this_pose_stamped.pose = odom_imu.pose.pose; // 使用已有的里程计姿态信息
     this_pose_stamped.header.stamp = odom_imu.header.stamp;
     this_pose_stamped.header.frame_id = "world"; // 确保frame_id与您的应用相匹配
 
-    odom_path.poses.push_back(this_pose_stamped);
+    double path_stamp = lio_ros::time_to_seconds(this_pose_stamped.header.stamp);
+    if (odom_path.poses.empty() || path_stamp < last_path_stamp ||
+        path_stamp - last_path_stamp >= 0.1) {
+        odom_path.poses.push_back(this_pose_stamped);
+        last_path_stamp = path_stamp;
+        if (odom_path.poses.size() > 33000) {
+            odom_path.poses.erase(odom_path.poses.begin(),
+                                  odom_path.poses.begin() + 3000);
+        }
+    }
     odom_path.header.stamp = odom_imu.header.stamp;
     odom_path.header.frame_id = "world"; // 同样确保frame_id正确
 
-    odom_path_pub_.publish(odom_path);
+    double now = lio_ros::steady_time_seconds();
+    if (last_path_publish_time == 0 || now - last_path_publish_time >= 1.0) {
+        odom_path_pub_.publish(odom_path);
+        last_path_publish_time = now;
+    }
 
     // 发布tf变换
     lio_ros::TransformStamped trans;
