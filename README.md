@@ -33,8 +33,8 @@ Elevator-LIO 的主要测试平台为 Livox MID-360，同时支持其他雷达�
 - **2026-06-26**：ROS 1 源码发布。
 - **2026-07-29**：正式发布 ROS 2 Humble 支持；同一套源码兼容 ROS 1 Noetic 与 ROS 2 Humble。
 - **2026-11-09**：修复已知 bug，优化在 LiDAR 退化场景下的性能；新增数据集参数预设，见 [配置说明](yaml/README.md#数据集预设与估计器参数)。
+- **2026-12-26**：[手持采集平台](https://github.com/xiaofan4122/handheld)软硬件源码与文档公开。
 - **计划中**：更多数据集发布，包括更多带图像的完整序列。
-- **计划中**：手持采集平台软硬件源码与文档公开。
 
 ## 支持工作
 
@@ -44,6 +44,11 @@ Elevator-LIO 的主要测试平台为 Livox MID-360，同时支持其他雷达�
 - [TravExplorer](https://github.com/wuyi2121/TravExplorer)：面向跨楼层具身探索的可通行性驱动 3D 规划系统，支持单楼层与跨楼层目标导航。
 
 ## 场景展示
+
+| [▶ Mall2 · 0:48](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [▶ M3DGR Elevator01 · 1:20](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+|:---:|:---:|
+| [![Mall2](docs/images/mall2-height.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [![M3DGR Elevator01](docs/images/m3dgr-elevator01-v7.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+| 商场电梯实景、点云与轨迹同步回放 | Elevator-LIO 与 CT-LIO 的楼层分离、绕行高度漂移及终点误差 |
 
 ![Elevator-LIO 多楼层与电梯场景](docs/images/Scenarios.png)
 
@@ -82,14 +87,12 @@ Elevator-LIO 的主要测试平台为 Livox MID-360，同时支持其他雷达�
 ## 数据采集平台
 
 <p align="center">
-  <img src="docs/images/handheld_platform.png" alt="Elevator-LIO 手持采集设备" width="85%">
+  <a href="https://github.com/xiaofan4122/handheld">
+    <img src="docs/images/handheld_platform.jpg" alt="Elevator-LIO 手持采集设备" width="85%">
+  </a>
 </p>
 
-数据使用集成 Livox MID-360、工业相机和 Jetson Orin Nano 的便携式手持设备采集。
-
-> [!NOTE]
-> - [ ] 后续将开源手持设备的软硬件设计与相关文档。
->
+数据使用集成 Livox MID-360、工业相机和 Jetson Orin Nano 的[便携式手持设备](https://github.com/xiaofan4122/handheld)采集。
 
 ## 🔥 设计理念
 

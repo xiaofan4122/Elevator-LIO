@@ -33,8 +33,8 @@ Dataset download and usage notes are available in [DATASET.md](DATASET.md).
 - **2026-06-26**: ROS 1 source code released.
 - **2026-07-29**: ROS 2 Humble support was officially released; the same source tree supports both ROS 1 Noetic and ROS 2 Humble.
 - **2026-11-09**: Fixed known bugs, improved performance in LiDAR-degenerate scenarios, and added dataset parameter presets. See the [configuration guide](yaml/README.md#数据集预设与估计器参数).
+- **2026-12-26**: Released the hardware designs, software and documentation for the [handheld data-collection platform](https://github.com/xiaofan4122/handheld).
 - **Planned**: More dataset releases, including additional complete sequences with images.
-- **Planned**: Source code and documentation for the handheld data-collection platform.
 
 ## Supporting Works
 
@@ -44,6 +44,11 @@ Please also check out other works from our group. Elevator-LIO provides localiza
 - [TravExplorer](https://github.com/wuyi2121/TravExplorer): a traversability-aware 3D planning system for cross-floor embodied exploration, supporting object navigation in both single-floor and cross-floor scenarios.
 
 ## Scenarios
+
+| [▶ Mall2 · 0:48](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [▶ M3DGR Elevator01 · 1:20](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+|:---:|:---:|
+| [![Mall2](docs/images/mall2-height.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#mall2) | [![M3DGR Elevator01](docs/images/m3dgr-elevator01-v7.jpg)](https://xiaofan4122.github.io/Elevator_LIO_Page/#m3dgr) |
+| Synchronized camera, point cloud and trajectory | Floor separation, height drift and endpoint error with Elevator-LIO and CT-LIO |
 
 ![Elevator-LIO multi-floor and elevator scenarios](docs/images/Scenarios.png)
 
@@ -82,14 +87,12 @@ The system adjusts voxel size online so that the number of downsampled effective
 ## Data Collection Platform
 
 <p align="center">
-  <img src="docs/images/handheld_platform.png" alt="Elevator-LIO handheld data collection platform" width="85%">
+  <a href="https://github.com/xiaofan4122/handheld">
+    <img src="docs/images/handheld_platform.jpg" alt="Elevator-LIO handheld data collection platform" width="85%">
+  </a>
 </p>
 
-The dataset was collected with a portable handheld device integrating a Livox MID-360, an industrial camera, and a Jetson Orin Nano.
-
-> [!NOTE]
-> - [ ] Hardware and software design documents for the handheld platform will be released later.
->
+The dataset was collected with a [portable handheld device](https://github.com/xiaofan4122/handheld) integrating a Livox MID-360, an industrial camera, and a Jetson Orin Nano.
 
 ## 🔥 Design Notes
 
