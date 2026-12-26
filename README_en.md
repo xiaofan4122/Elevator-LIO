@@ -17,8 +17,19 @@ To use Elevator-LIO for general-purpose odometry, disable elevator mode in the Y
 Dataset download and usage notes are available in [DATASET.md](DATASET.md).
 
 <p align="center">
+  <a href="https://xiaofan4122.github.io/Elevator_LIO_Page/#replays">
+    <img src="docs/images/elevator-scenes.gif" alt="Cross-floor mapping on six recorded routes. White traces show walking, orange traces show elevator rides, and heights are relative to each start. Open the full replays." width="100%">
+  </a>
+</p>
+
+<details>
+<summary>How Elevator-LIO tracks motion across floors</summary>
+
+<p align="center">
   <img src="docs/images/background.jpg" alt="Elevator-LIO overview" width="100%">
 </p>
+
+</details>
 
 > [!WARNING]
 > Elevator-LIO allows the robot to move freely inside an elevator, but we recommend using a wide-FOV LiDAR such as Livox MID-360 with a tilted mounting angle to obtain geometric constraints from as many directions as possible. If your LiDAR is mounted horizontally and the robot barely moves vertically inside the elevator, set `elevator.strong_prior_enable` under `yaml/runtime` to `true`. This option strongly interprets vertical IMU acceleration as elevator acceleration, allowing the system to work under this mounting condition.

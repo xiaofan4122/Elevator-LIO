@@ -17,8 +17,19 @@ Elevator-LIO 的主要测试平台为 Livox MID-360，同时支持其他雷达�
 数据集下载与使用说明见 [DATASET.md](DATASET.md)。
 
 <p align="center">
+  <a href="https://xiaofan4122.github.io/Elevator_LIO_Page/#replays">
+    <img src="docs/images/elevator-scenes.gif" alt="六组自采序列的跨楼层建图回放，白色为行走轨迹，橙色为乘梯轨迹，右上角为相对起点的高度。点击查看完整回放。" width="100%">
+  </a>
+</p>
+
+<details>
+<summary>跨楼层定位原理示意图</summary>
+
+<p align="center">
   <img src="docs/images/background.jpg" alt="Elevator-LIO overview" width="100%">
 </p>
+
+</details>
 
 > [!WARNING]
 > Elevator-LIO 允许机器人在电梯内自由移动，但建议使用 Livox MID-360 这类视场较大的 LiDAR，并采用倾斜安装，以获得尽可能多方向上的几何约束。如果您的 LiDAR 水平安装，且机器人在电梯内基本不会产生上下运动，请将 `yaml/runtime` 中的 `elevator.strong_prior_enable` 设置为 `true`。该选项会将 IMU 垂直方向加速度强约束解释为电梯加速度，使系统在此类安装条件下也能正常工作。
